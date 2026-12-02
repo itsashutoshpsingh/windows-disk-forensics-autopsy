@@ -1,0 +1,241 @@
+# Transcription of the written report "Rex vs Djanko - Digital Forensics Report" (dated 15 December 2025).
+# Every row below is copied from the report text, its tables or its figures. Wording is kept as written.
+# Format: [section], then a header row, then one row per line. Fields are split on "|"; no field may contain one.
+# Id lists are split on ";". Prose lists are split on ";;".
+# Location columns cite the report: section numbers, table numbers, appendix items or figure numbers.
+
+[case]
+key | value | location
+title | Rex vs Djanko | Cover page
+court | West Midshires Crown Court | Cover page
+reference | WM-2023-0322-CW | Cover page
+dated | 15 December 2025 | Cover page
+field | Digital Forensics | Cover page
+on_behalf_of | The Prosecution | Cover page
+instructed_by | West Midshires Police | Cover page
+subject | Possession and distribution of controlled substances (“Jelly Beans”) contrary to the Misuse of Jelly Beans Act 2007. Warrant executed at the residential address of Paul Djanko on 22nd March 2023 at 06:10 hours following intelligence suggesting involvement in drug distribution at university campuses. | Cover page
+interview | During a subsequent interview, The Suspect denied any involvement in the possession or supply of controlled substances. | 1
+timezone | All timestamps referenced throughout this report are in Greenwich Mean Time (GMT) unless stated otherwise. | 1
+word_count | 2276 | Cover page
+
+[questions]
+n | question
+1 | Is there evidence connecting The Suspect to possession and/or distribution of the controlled substances (jelly beans)?
+2 | Is there evidence of any other illegal activity?
+3 | Are there any other suspects?
+4 | Are there any other relevant issues?
+
+[lines]
+id | label | report_section
+drug | Drug distribution | 2.1.2 Evidence Relating to Drug Distribution
+other | Other potentially illegal activity | 2.1.3 Evidence of Other Potentially Illegal Activity
+suspects | Additional suspects | 2.1.4 Identification of Additional Suspects
+issues | Other relevant issues | 2.1.5 Other Relevant Issues
+case | Case handling | 1 Introduction; A1 Methodology
+
+[exhibit]
+key | value | location
+reference | MMX-Djanko-PC.E01 | A1.1
+format | EnCase E01 forensic image | A1.1
+md5 | 608ec9b3ccb38f87aaee4770b1483c53 | Table 1; A1.1; Figure 1
+sha1 | c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59 | Table 1; A1.1; Figure 1
+sha256 | Not recorded (the SHA256 field is empty in Figure 1) | Figure 1
+verification | VERIFIED - Hashes match acquisition records | Table 1
+os | Microsoft Windows 8.1 Pro | Table 2
+timezone | Europe/London (GMT/BST) | Table 2
+size | 12.88 GB (12,884,901,888 bytes) | Table 2
+size_bytes | 12884901888 | Table 2
+user_account | PaulD (Administrator privileges) | Table 2
+acquired | 11th March 2023, 10:52:30 GMT | Table 2; A1.1
+acquired_by | PC Blogg | Table 2; A1.1
+case_number | MMX-2 | Figure 1
+evidence_number | 02 | Figure 1
+acquiry_software | ADI3.1.2.0 | Figure 1
+sector_size | 512 bytes | Figure 1
+unallocated | 421.56 MB (421563015 bytes) | Figure 1
+files | 172044 | Figure 1
+artifacts | 12094 | Figure 1
+tags | 453 | Figure 1
+tool | Autopsy 4.21.0 (Basis Technology) | A1.1
+
+[software]
+application | installed | significance | figure_time | location
+Mozilla Thunderbird v.102.7.2 | 14/02/2023 | Email client - drug correspondence | 2023-02-14 16:08:50 GMT | Table 3; Figure 2
+Google Chrome v.109 | 16/02/2023 | Web browser - supplier searches | 2023-02-16 11:44:11 GMT | Table 3; Figure 2
+Dropbox v.167.4 | 16/02/2023 | Cloud storage - BM group files | 2023-02-16 13:03:40 GMT | Table 3; Figure 2
+Foxit PDF Reader | 17/02/2023 | PDF reader - encryption tutorials | 2023-02-17 15:02:20 GMT | Table 3; Figure 2
+
+[artefacts]
+id | title | tool | access | source | shows | interpretation | lines | people | location
+A1.1 | Hash verification | Autopsy 4.21.0 | Data Sources → Right-click on image → View Summary | MMX-Djanko-PC.E01 (Figure 1 file path D:\_MyCases\MMX-Djanko\_DFI\MMX-Djanko-PC.E01) | MD5 608ec9b3ccb38f87aaee4770b1483c53 and SHA1 c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59, matching the values recorded at acquisition. | The verification has confirmed that the evidence had not been modified since seizure. | case | P-blogg | 2.1.1; Table 1; A1.1; Figure 1
+A1.2 | System information | Autopsy 4.21.0 | Data Artifacts → Operating System Information | MMX-Djanko-PC.E01 | Microsoft Windows 8.1 Pro; time zone Europe/London (GMT/BST); user account PaulD with Administrator privileges. | Establishes the system configuration and the time zone used to read timestamps. | case | P-paul | 2.1.1; Table 2; A1.2
+A1.3 | Installed programs | Autopsy 4.21.0 | Data Artifacts → Installed Programs | Windows SOFTWARE registry hive (Source Name column in Figure 2) | Mozilla Thunderbird installed 14/02/2023; Google Chrome and Dropbox installed 16/02/2023; Foxit PDF Reader installed 17/02/2023. | The temporal proximity of software installations to the key events here is significant: Mozilla Thunderbird was installed on 14th February 2023, which is the same date as the initial contact with Stuart Tchaikomsiva regarding drug distribution. | drug;other | P-paul | 2.1.1; Table 3; A1.3; Figure 2
+A4.2.1 | Dropbox.exe flagged as cloud storage | Autopsy 4.21.0 (Interesting Items) | Interesting Items → Cloud Storage | /img_MMX-Djanko-PC.E01/vol_vol3/Program Files/Dropbox/Client/Dropbox.exe | Dropbox.exe, 11304672 bytes, created 2023-02-16 13:03:11 GMT, MD5 7cac4ac28c6ed48175c5b34b916fb919, SHA-256 4ae7e7f1b76357d38874974f355aff71d9c285644544e76eda26e5cdbde80a13. | Dropbox.exe flagged as Cloud Storage, installed 16th February 2023. Table 3 links Dropbox to the BM group files. | other | P-brahm | Figure 3; Table 3
+A1.4 | Email messages (Mozilla Thunderbird) | Autopsy 4.21.0 | Data Artifacts → E-Mail Messages | Mozilla Thunderbird profile (mail store under /vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/, per Figure 9) | Correspondence between the Suspect (pauldjanko@gmail.com) and Stuart Tchaikomsiva between 14th and 16th February 2023: pricing, bank details, drop times and locations, code phrases. | The communications established a comprehensive drug distribution arrangement. | drug;suspects | P-paul;P-stuart;P-kevin | 2.1.2; Table 4; Table 5; A1.4; A4.7
+A1.5 | Web browser history (Google Chrome) | Autopsy 4.21.0 | Data Artifacts → Web History | /img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Local/Google/Chrome/User Data/Default/History (Figure 4) | Searches and visits on 17th February 2023 between 14:00 and 14:02: dark web guides, “Supplier red jelly beans Birmingham”, jelly bean retailers and wholesalers. | Given that “jelly beans” is an established terminology for the controlled substances in this case, these searches hold extreme significance towards the case investigation and evidence. | drug;other;issues | P-paul | 2.1.2; Table 6; A1.5; Figures 4 to 6
+A1.6 | Strava activity screenshot | Autopsy 4.21.0 | Image file within user folders | Image file within user folders (path not stated) | 3.75mi Road Cycling, Friday, Feb 10 at 08:30, duration 59:35, around the University of Warwick campus. | Strongly suggesting a pre-planned reconnaissance of the delivery locations, four days before the initial email contact with Stuart Tchaikomsiva. | drug;issues | P-paul | 2.1.2; A1.6; Figure 12
+A1.7 | Email attachments (campus maps) | Autopsy 4.21.0 | Data Artifacts → E-Mail Messages → Attachments tab | Thunderbird mail store, e.g. /img_MMX-Djanko-PC.E01/vol_vol3/Users/PaulD/AppData/Roaming/Thunderbird/Profiles/3bvv6gm3.default-release/Mail/pop.gmail.com/Inbox/dropoffbham.PNG (Figure 9) | Satellite image of the University of Warwick with drop locations circled (Lynchgate, Whitefields, Heronbank); map of Squires Way, Coventry with the collection point circled; “dropoffbham.PNG” showing the University of Birmingham campus with locations circled. | Visual evidence of the planned distribution locations, and of planned expansion to an additional university. | drug;issues | P-paul;P-stuart | 2.1.2; 2.1.5; A1.7; Figures 9 to 11
+A1.8 | JumpLists | Autopsy 4.21.0 | Data Artifacts → Recent Documents | Windows JumpList files (path not stated) | Recently and frequently accessed files for every application. | Corroborated by the ShellBag findings. The report does not list individual JumpList entries. | drug | P-paul | 2.1.2; A1.8
+A1.9 | Prefetch | Autopsy 4.21.0 | File system browse | /vol_vol3/Windows/Prefetch/ | Execution of Microsoft Excel, Mozilla Thunderbird and Google Chrome during the relevant time period. | Excel is consistent with maintaining distribution records; Thunderbird with email correspondence records; Chrome with the web searches documented. | drug | P-paul | 2.1.2; A1.9
+A1.10 | ShellBags | Autopsy 4.21.0 | Registry hive analysis | UsrClass.dat registry hive at /vol_vol3/Users/PaulD/AppData/L… (the path is cut off in the report). Figure 7 also shows NTUSER.DAT entries under Software\Microsoft\Windows\Shell\Bags\1\Desktop | Folder navigation history. Figure 7 lists Desktop items 3Drops16-2-23.PNG, blue.png, colletionBirminghamVincentDrive.PNG, dropoffbham.PNG, SW.PNG, warwick campus.PNG and bhamdrop 170223.pdf. | Corroborates the JumpList findings and establishes that The Suspect actively navigated organised folder structures consistent with distribution record-keeping. | drug | P-paul | 2.1.2; A1.10; Figures 7 and 8
+A1.11 | BM group communications | Autopsy 4.21.0 | Keyword search within email dataset | Email dataset (Thunderbird) | Emails from Denise Djanko (dinnydjanko@gmail.com) about the “BM” file-sharing collective: meetings, WeTransfer and Dropbox transfers, swapping hard disks, secrecy concerns. | The nature of these shared files could not be determined from the available evidence; the secrecy and physical media exchange suggest further investigation. | other;suspects | P-denise;P-reuben;P-brahm | 2.1.3; Table 7; A1.11
+A1.12 | Anti-forensic materials (Downloads) | Autopsy 4.21.0 | File system browse | /vol_vol3/Users/PaulD/Downloads/ | “How-to-Hide-Anything-in-Windows.pdf” and “Truecrypt_installation_and_deployment.pdf”. | Significant awareness of techniques to evade forensic examination and deliberate efforts to conceal potentially incriminating material. | other;issues | P-paul;P-denise | 2.1.3; 2.1.5; A1.12
+A1.13 | USB device history | Autopsy 4.21.0 | Data Artifacts → USB Device Attached | USB device attachment records | Only virtualised devices (VirtualBox ROOT HUB entries that were used in case creation); no physical USB storage devices logged. | No removable storage device evidence. | issues |  | 2.1.5; A1.13
+
+[people]
+id | name | identifier | role | kind | location
+P-paul | Paul Djanko | pauldjanko@gmail.com | The Suspect. Denied any involvement at interview. | suspect | 1; 2.1.2
+P-stuart | Stuart Tchaikomsiva | Bank: 10-00-00 / 31510604 | Drug courier; “I cover the campus, I do all the drops”. Highest priority. | additional | Table 8
+P-kevin | Kevin | Surname unknown | Network referrer; “given your number by Kevin” | additional | Table 8
+P-reuben | Reuben Beethomahler | reubenbeethomahler@gmail.com | BM group member; received file hiding queries | additional | Table 8
+P-brahm | Brahm Ludwig | brahmludwig@gmail.com | BM group member; Dropbox file sharing | additional | Table 8
+P-denise | Denise Djanko | dinnydjanko@gmail.com | Spouse; BM group organiser; encryption research | additional | Table 8
+P-blogg | PC Blogg | West Midshires Police | Examiner (acquisition) | officer | Table 2
+
+[nodes]
+id | label | kind | note | location
+D-image | MMX-Djanko-PC.E01 | device | EnCase E01 image of the seized computer, Windows 8.1 Pro, 12.88 GB | A1.1; Table 2
+D-paulD | PaulD | account | Windows user account with Administrator privileges | Table 2
+D-gmail-paul | pauldjanko@gmail.com | account | The Suspect’s email address | 2.1.2
+D-gmail-denise | dinnydjanko@gmail.com | account | Denise Djanko’s email address | 2.1.3; Table 8
+D-gmail-reuben | reubenbeethomahler@gmail.com | account | Reuben Beethomahler’s email address | Table 8
+D-gmail-brahm | brahmludwig@gmail.com | account | Brahm Ludwig’s email address | Table 8
+D-drops | dropsbirmingham@gmail.com | account | Bounced email address | 2.1.5
+D-bank | 10-00-00 / 31510604 | account | Sort code and account number given by Stuart Tchaikomsiva | Table 4; A4.7
+D-dropbox | Dropbox | service | Cloud storage, installed 16/02/2023 | Table 3; Table 7
+D-wetransfer | WeTransfer | service | Large file transfer service named in the BM correspondence | Table 7
+
+[edges]
+from | to | label | location
+P-paul | D-image | Computer seized at his residential address | 1
+D-image | D-paulD | User account on the system | Table 2
+P-paul | D-gmail-paul | His email address | 2.1.2
+P-stuart | P-paul | Email correspondence, 14 to 16 February 2023 | 2.1.2
+P-kevin | P-stuart | Referred Stuart to the Suspect (“given your number by Kevin”) | Table 4; A4.7
+P-stuart | D-bank | Gave bank details, 15/02/2023 20:19 | A2; A4.7
+P-paul | P-denise | Spouse | 2.1.3
+P-denise | D-gmail-denise | Her email address | 2.1.3
+P-denise | P-reuben | Emails on 14/02/2023 and 17/02/2023 (BM meeting; hiding files) | A2
+P-reuben | D-gmail-reuben | His email address | Table 8
+P-brahm | D-gmail-brahm | His email address | Table 8
+P-brahm | D-dropbox | BM group Dropbox file sharing | Table 8
+P-denise | D-dropbox | Dropbox named for BM sharing in her correspondence | Table 7
+P-denise | D-wetransfer | WeTransfer named for BM sharing in her correspondence | Table 7
+D-image | D-drops | Bounced email found on the system | 2.1.5
+P-blogg | D-image | Acquired the image (recorded 11/03/2023 10:52:30 GMT) | Table 2
+
+[events]
+id | start | end | title | lines | artefacts | people | source | note
+E-strava | 2023-02-10T08:30 |  | Strava cycling - campus reconnaissance (59 mins, 3.75 mi) | drug;issues | A1.6 | P-paul | A2; 2.1.2; Figure 12 | Figure 12 shows a duration of 59:35.
+E-bm-meet | 2023-02-14T12:30 |  | Denise emails Reuben following BM group meeting | other;suspects | A1.11;A1.4 | P-denise;P-reuben | A2; 2.1.3 | Table 7 quotes “lovely meeting you at the BM meet”.
+E-tb-install | 2023-02-14T16:09 |  | Mozilla Thunderbird installed | drug | A1.3 |  | A2; Table 3; Figure 2 | Figure 2 lists Mozilla Thunderbird (x86 en-US) v.102.7.2 at 16:08:50 GMT and Mozilla Maintenance Service v.102.7.2 at 16:09:06 GMT.
+E-contact | 2023-02-14T19:43 |  | Stuart Tchaikomsiva initiates contact regarding university drops | drug;suspects | A1.4 | P-stuart;P-paul;P-kevin | A2; A4.7 |
+E-instructions | 2023-02-15T06:46 |  | Paul sends drop instructions (times, locations, code phrases) | drug | A1.4;A1.7 | P-paul;P-stuart | A2; A4.7 |
+E-bank | 2023-02-15T20:19 |  | Stuart provides bank details (10-00-00 / 31510604) | drug;suspects | A1.4 | P-stuart;P-paul | A2; A4.7 |
+E-sentence | 2023-02-15T20:29 |  | “Blue bean drops are £40. Too risky it’s a two year sentence” | drug | A1.4 | P-stuart;P-paul | A2; A4.7 |
+E-drops | 2023-02-16T10:30 | 2023-02-16T11:00 | Scheduled drug drops at University of Warwick | drug | A1.4;A1.7 | P-paul;P-stuart | A2 | The three drops are listed separately in Table 5.
+E-drop-1 | 2023-02-16T10:30 |  | Scheduled drop: Lynchgate car park (bike shed area) | drug | A1.4;A1.7 | P-stuart | Table 5 |
+E-drop-2 | 2023-02-16T10:45 |  | Scheduled drop: Whitefields halls of residence (student accommodation) | drug | A1.4;A1.7 | P-stuart | Table 5 |
+E-drop-3 | 2023-02-16T11:00 |  | Scheduled drop: third campus location (marked on campus map attachment) | drug | A1.4;A1.7 | P-stuart | Table 5 | Section 2.1.2 names the circled Warwick locations as Lynchgate, Whitefields and Heronbank. Table 5 does not name the third location.
+E-chrome-dropbox | 2023-02-16T11:44 |  | Google Chrome and Dropbox installed | drug;other | A1.3;A4.2.1 |  | A2; Table 3; Figures 2 and 3 | Figure 2 lists Google Chrome v.109.0.5414.120 at 11:44:11 GMT but Dropbox v.167.4.4719 at 13:03:40 GMT. Figure 3 shows Dropbox.exe created at 13:03:11 GMT. The chronology groups both at 11:44.
+E-searches | 2023-02-17T14:00 | 2023-02-17T14:50 | Web searches: jelly beans suppliers Birmingham, dark web access | drug;other;issues | A1.5 | P-paul | A2 | Table 6 lists individual entries from 14:00 to 14:02.
+E-web-1 | 2023-02-17T14:00 |  | kaspersky.com - “Is the Dark Web Dangerous?” | other;issues | A1.5 |  | Table 6 | Forensic significance in Table 6: Dark web research.
+E-web-2 | 2023-02-17T14:01 |  | “How to access the dark web” - Google search | other;issues | A1.5 |  | Table 6 | Forensic significance in Table 6: Criminal network interest.
+E-web-3 | 2023-02-17T14:01 |  | expressvpn.com - Dark web access guide | other;issues | A1.5 |  | Table 6 | Forensic significance in Table 6: Anonymous browsing.
+E-web-4 | 2023-02-17T14:01 |  | “Supplier red jelly beans Birmingham” | drug;issues | A1.5 |  | Table 6; Figure 4 | Forensic significance in Table 6: Drug supplier search. Figure 4 shows the search term at 2023-02-17 14:01:43 GMT.
+E-web-5 | 2023-02-17T14:02 |  | apps.apple.com - “Private Browser: The Dark Web” | other;issues | A1.5 |  | Table 6 | Forensic significance in Table 6: Anonymity tools.
+E-web-6 | 2023-02-17T14:02 |  | candyroom.co.uk/jelly-beans-cherry | drug | A1.5 |  | Table 6; Figure 6 | Forensic significance in Table 6: Supplier research. Figure 6 caption gives 2023-02-17 at 14:02:57 GMT.
+E-web-7 | 2023-02-17T14:02 |  | bulkwholesalesweets.co.uk/wholesale-jelly-beans | drug | A1.5 |  | Table 6 | Forensic significance in Table 6: Bulk supplier research.
+E-hiding | 2023-02-17T14:25 |  | Denise asks Reuben about “best method of hiding files” | other;suspects;issues | A1.11;A1.4 | P-denise;P-reuben | A2; 2.1.3; A4.7 |
+E-foxit | 2023-02-17T15:02 |  | Foxit PDF Reader installed (for encryption tutorials) | other;issues | A1.3;A1.12 |  | A2; Table 3; Figure 2 | Figure 2 lists Foxit PDF Reader v.12.1.0.15250 at 15:02:20 GMT.
+E-acquired | 2023-03-11T10:52:30 |  | Forensic image acquired by PC Blogg | case | A1.1 | P-blogg | Table 2; A1.1; Figure 1 | As recorded. This date is earlier than the warrant date, and the report does not explain the difference.
+E-warrant | 2023-03-22T06:10 |  | WARRANT EXECUTED - Computer seized | case |  | P-paul | A2; 1 |
+
+[quotes]
+event | from | to | text
+E-contact | P-stuart | P-paul | I’ve been given your details because you want a drop at the University. I’ve been given your number by Kevin. I cover the campus, I do all the drops...
+E-instructions | P-paul | P-stuart | three bags, each bag is £75 cash, don’t take any nonsense, no cash no bag... The customer phrase is ‘where is the Ramphael Building’, your answer is ‘yes follow me’...
+E-bank | P-stuart | P-paul | Sort code 10-00-00 account number 31510604
+E-sentence | P-stuart | P-paul | Blue bean drops are £40. Too risky it’s a two year sentence. Stay out of CCTV gaze.
+E-hiding | P-denise | P-reuben | I wanted to ask what the best method of hiding files is? A bit worried that these files will be seen by someone.
+
+[email_summary]
+category | details
+Drug Terminology | “Blue beans” - established as referring to Class B controlled substances
+Pricing Structure | £75 per unit (customer price); £40 per delivery (courier payment to Stuart)
+Banking Details | Sort Code: 10-00-00 / Account Number: 31510604 (Stuart Tchaikomsiva)
+Criminal Awareness | “Too risky it’s a two year sentence” - demonstrates knowledge of illegality
+Operational Security | Code phrase: “Where is the Ramphael Building” / “Yes follow me”
+Counter-Surveillance | “Stay out of CCTV gaze” - awareness of surveillance avoidance
+Network Referral | “I’ve been given your number by Kevin” - indicates wider criminal network
+
+[bm]
+indicator | evidence
+Regular meetings | “lovely meeting you at the BM meet”
+Large file transfers | Use of WeTransfer and Dropbox for sharing
+Physical media exchange | “easier to swap” hard disks at meetings
+Secrecy concerns | “can’t possibly risk it getting somewhere else right??”
+
+[acpo]
+n | principle
+1 | No action taken should change data on digital evidence.
+2 | Competent persons should access original data only when necessary.
+3 | An audit trail of all processes applied should be created and preserved.
+4 | The person in charge of the investigation has overall responsibility for ensuring these principles are followed.
+
+[method]
+step | title | detail | stated | location
+1 | Warrant executed | Officers from West Midshires Police executed a warrant at The Suspect’s address on 22nd March 2023 at 06:10 hours. The computer was seized. | yes | 1; A2
+2 | Forensic image acquired | EnCase E01 image MMX-Djanko-PC.E01 acquired by PC Blogg, recorded as 11 March 2023, 10:52:30 GMT. Figure 1 records case number MMX-2, evidence number 02 and acquiry software ADI3.1.2.0. | yes | Table 2; A1.1; Figure 1
+3 | Write blocking | The report does not say whether a write blocker was used, or which one. | no |
+4 | Hashes recorded at acquisition | MD5 608ec9b3ccb38f87aaee4770b1483c53 and SHA1 c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59. No SHA-256 value is recorded. | yes | A1.1; Figure 1
+5 | Integrity verified before examination | Hash values calculated with Autopsy’s built-in verification (Data Sources → Right-click on image → View Summary) and compared against those recorded at acquisition: VERIFIED - Hashes match acquisition records. | yes | 2.1.1; Table 1; A1.1
+6 | Artefact examination in Autopsy 4.21.0 | Operating system information, installed programs, e-mail messages and attachments, web history, recent documents (JumpLists), Prefetch, ShellBags, keyword search, Downloads and USB device records [A1.2 to A1.13]. | yes | A1.2 to A1.13
+7 | Chain of custody record | The report gives no continuity record (exhibit labels, bag seals, handovers or storage) beyond the acquisition details above. | no |
+8 | Principles followed | ACPO Good Practice Guide for Digital Evidence (2012); the four ACPO principles were adhered to throughout. | yes | A1.1
+9 | Report | Written for West Midshires Crown Court on behalf of the Prosecution, dated 15 December 2025, with times in GMT and a glossary for non-technical readers. | yes | Cover page; 1
+
+[glossary]
+term | definition
+ACPO | Association of Chief Police Officers. A body that published guidelines for handling digital evidence in criminal investigations.
+Autopsy | An open-source digital forensics platform used to analyse hard drives and digital media.
+Dark Web | A part of the internet not indexed by standard search engines, requiring special software to access. Often associated with illegal activities.
+Dropbox | A cloud-based file storage and sharing service.
+E01 | EnCase Evidence File format. A forensic disk image format with built-in integrity verification.
+Forensic Image | An exact, bit-for-bit copy of a digital storage device preserving all data for analysis.
+GMT | Greenwich Mean Time. Standard time zone reference used in forensic investigations.
+Hash Value | A unique digital fingerprint calculated from data. If data changes, the hash changes.
+JumpList | A Windows feature recording recently accessed files for each application.
+MD5 | Message Digest 5. A cryptographic hash function producing a 128-bit fingerprint.
+Mozilla Thunderbird | A free email client application that stores emails locally.
+NTFS | New Technology File System. Standard Windows file system.
+Prefetch | A Windows feature recording when programs are executed.
+Registry | A Windows database storing configuration settings containing forensic artefacts.
+SHA1 | Secure Hash Algorithm 1. A cryptographic hash function producing a 160-bit fingerprint.
+ShellBag | Windows registry entries recording folder navigation history, including on removed devices.
+Strava | A mobile application for tracking physical exercise activities with GPS.
+TrueCrypt | Discontinued encryption software for creating encrypted volumes.
+USB | Universal Serial Bus. Standard for connecting portable storage devices.
+VPN | Virtual Private Network. Technology providing encrypted, anonymous internet connections.
+WeTransfer | A cloud-based file transfer service for sending large files.
+
+[opinion]
+q | question | answer | points | closing
+1 | Is there evidence connecting The Suspect to drug distribution? | In my professional opinion, there IS enough substantial evidence connecting the suspect to the distribution of controlled substances. The email correspondence with Stuart Tchaikomsiva established a detailed set of arrangements for controlled substance deliveries including: | Specific pricing structure (£75 per unit to customers, £40 per delivery to courier);; Banking details for payment (Sort Code 10-00-00, Account Number 31510604);; Precise delivery locations and times at the University of Warwick;; Operational security measures including code phrases and CCTV avoidance;; Awareness of criminal penalties (“two year sentence”) | The Web browser history has revealed a list of active searches for the drug suppliers in Birmingham the day after arranging Warwick deliveries. During investigation, Campus maps with annotated delivery locations and Strava reconnaissance activity four days prior to initial contact further corroborate planned distribution operations.
+2 | Is there evidence of other illegal activity? | In my professional opinion, there IS sufficient evidence that is warranting further investigation into further additional illegal activity. |  | The “BM” file-sharing group demonstrated a concerning behaviour including organised meetings, large file transfers, physical media exchange to avoid the digital trails, and then explicit secrecy concerns. The nature of the shared files could not be determined from the available evidence but also then warrants specialist investigation for potential distribution of illegal content. Additionally, here the extensive research into dark web access queries and research, anonymous browsing tools (VPN, private browsers), and then the encryption software suggests the potential involvement in certain criminal networks beyond the drug distributions already identified.
+3 | Are there other suspects? | In my opinion, YES, the following the individuals warrant investigation: | Stuart Tchaikomsiva (HIGHEST PRIORITY) - The Drug courier with banking details available enabling a financial investigation;; Kevin (surname unknown) - The Network referrer who facilitated the initial contact;; Reuben Beethomahler - BM group member who had received encryption queries;; Brahm Ludwig - BM group members involved in the Dropbox file sharing;; Denise Djanko - Spouse, BM group organiser, conducting an encryption research |
+4 | Are there any other relevant issues? | I would like to draw attention to the following matters of significance: | Anti-Forensic Awareness: The downloaded encryption tutorials, dark web research, VPN interest, and also the file hiding queries indicate a very sophisticated awareness of evidence concealment techniques from the user. There may be additional encrypted or hidden data may exist.;; Campus Reconnaissance: The Strava data (screenshot) confirms a pre-planned surveillance of delivery locations four days before initiating a contact with the courier, furthermore demonstrating premeditation.;; Birmingham Expansion: The evidence here suggests a properly planned expansion to the University of Birmingham, which indicates an operational distribution network potentially larger than the one currently understood.;; Financial Investigation Opportunity: The banking details provided by Stuart Tchaikomsiva (Sort Code 10-00-00, Account 31510604) enable an immediate financial investigation and potential asset recovery as well. |
+
+[uncertain]
+point | location
+The nature of the files shared by the “BM” group could not be determined from the available evidence. | 2.1.3
+Kevin’s surname is unknown. | Table 8
+The recorded acquisition date (11 March 2023) is earlier than the warrant (22 March 2023). The report does not explain this. | Table 2; A1.1
+The chronology puts the Chrome and Dropbox installs at 11:44 on 16/02/2023, but Figure 2 lists Dropbox at 13:03:40 GMT. | A2; Figure 2
+Table 5 does not name the third drop location. Section 2.1.2 names Heronbank among the circled Warwick locations. | Table 5; 2.1.2
+The chronology gives a 14:00 to 14:50 search window on 17/02/2023, but Table 6 lists entries only from 14:00 to 14:02. | A2; Table 6
+No SHA-256 value was recorded for the image; integrity rests on MD5 and SHA1. | Figure 1
+The ShellBag source path is cut off in the report (“/vol_vol3/Users/PaulD/AppData/L”). | A1.10
+The JumpList section describes the artefact but lists no individual entries. | 2.1.2; A1.8
+The sender of the bounced email to dropsbirmingham@gmail.com is not stated. | 2.1.5
+Only virtual USB devices were found; possible encrypted or hidden data was not accessed. | 2.1.5; 3

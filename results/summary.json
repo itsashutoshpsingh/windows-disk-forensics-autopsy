@@ -1,0 +1,39 @@
+{
+ "project": "windows-disk-forensics-autopsy",
+ "headline": "An interactive case file for the fictional Rex vs Djanko training case: one 12.88 GB Windows 8.1 image, 14 artefact groups, 24 dated events across 4 lines of enquiry and 5 further suspects named.",
+ "metrics": [
+  {
+   "label": "Forensic images examined",
+   "value": "1"
+  },
+  {
+   "label": "Artefact groups",
+   "value": "14"
+  },
+  {
+   "label": "Timeline events",
+   "value": "24"
+  },
+  {
+   "label": "Lines of enquiry",
+   "value": "4"
+  },
+  {
+   "label": "Further suspects named",
+   "value": "5"
+  },
+  {
+   "label": "Scheduled drops",
+   "value": "3"
+  },
+  {
+   "label": "Files in image (Autopsy)",
+   "value": "172,044"
+  },
+  {
+   "label": "Glossary terms",
+   "value": "21"
+  }
+ ],
+ "charts": []
+}
