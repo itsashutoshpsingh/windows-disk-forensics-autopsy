@@ -2,7 +2,27 @@
 
 An interactive case file for **Rex vs Djanko**, a fictional digital forensics training case. It turns my forensic report into a court bundle you can explore: a chronology, an evidence board, the method, the expert opinion, a glossary and a 2026 update.
 
-**Live explorer:** https://itsashutoshpsingh.github.io/windows-disk-forensics-autopsy/ *(placeholder until GitHub Pages is switched on)*
+**Live page:** https://itsashutoshpsingh.github.io/portfolio/live/windows-disk-forensics-autopsy/
+
+![Animated walkthrough of the live page](media/demo.webp)
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Warrant executed<br/>PC seized"] --> B["E01 image<br/>12.88 GB, Windows 8.1"]
+  B --> C["Hashes verified<br/>MD5 and SHA1"]
+  C --> D["Autopsy ingest<br/>172,044 files"]
+  D --> E["Artefacts<br/>email, browser, Dropbox,<br/>USB, ShellBags, prefetch"]
+  E --> F["Timeline<br/>24 dated events"]
+  F --> G["Findings<br/>4 lines of enquiry,<br/>5 further suspects"]
+  G --> H["Expert opinion"]
+```
+
+## Screenshots
+
+<p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
+
 
 > **This case is fictional.** The people, the offence and the "Misuse of Jelly Beans Act 2007" were invented for a training exercise. No real person is accused of anything. Real place names appear only because the scenario used them.
 
