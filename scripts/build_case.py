@@ -98,7 +98,7 @@ def build():
     summary = {
         "project": "windows-disk-forensics-autopsy",
         "headline": (
-            f"An interactive case file for the fictional Rex vs Djanko training case: one "
+            f"An interactive case file for the fictional R v D training case: one "
             f"{exhibit['size'].split(' (')[0]} Windows 8.1 image, {len(s['artefacts'])} artefact groups, "
             f"{len(events)} dated events across {len(enquiry)} lines of enquiry and {len(suspects)} further "
             f"suspects named."

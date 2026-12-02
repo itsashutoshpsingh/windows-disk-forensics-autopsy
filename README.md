@@ -1,6 +1,6 @@
-# Windows Disk Forensics with Autopsy: Rex vs Djanko
+# Windows Disk Forensics with Autopsy: R v D
 
-An interactive case file for **Rex vs Djanko**, a fictional digital forensics training case. It turns my forensic report into a court bundle you can explore: a chronology, an evidence board, the method, the expert opinion, a glossary and a 2026 update.
+An interactive case file for **R v D**, a fictional digital forensics training case. It turns my forensic report into a court bundle you can explore: a chronology, an evidence board, the method, the expert opinion, a glossary and a 2026 update.
 
 **Live page:** https://itsashutoshpsingh.github.io/portfolio/live/windows-disk-forensics-autopsy/
 
@@ -24,14 +24,14 @@ flowchart LR
 <p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
 
 
-> **This case is fictional.** The people, the offence and the "Misuse of Jelly Beans Act 2007" were invented for a training exercise. No real person is accused of anything. Real place names appear only because the scenario used them.
+> **This case is fictional.** The people, the offence and the "Misuse of Jelly Beans Act 2007" were invented for a training exercise. No real person is accused of anything. Names of people and places are anonymised.
 
 
 ## At a glance
 
 | What | Count | From |
 |---|---|---|
-| Forensic images examined | 1 (`MMX-Djanko-PC.E01`, 12.88 GB, Windows 8.1 Pro) | Table 2 |
+| Forensic images examined | 1 (`MMX-PC.E01`, 12.88 GB, Windows 8.1 Pro) | Table 2 |
 | Artefact groups on the evidence board | 14 | Appendix A1, Figure 3 |
 | Dated events on the chronology | 24 | Appendix A2, Tables 5 and 6 |
 | Lines of enquiry | 4 (plus case handling) | Section 2.1 |
@@ -45,11 +45,11 @@ These numbers are generated into [`results/summary.json`](results/summary.json) 
 ## Key findings in the report
 
 - **Integrity.** MD5 `608ec9b3ccb38f87aaee4770b1483c53` and SHA1 `c5d50594bc4bdeaa77cf49d0c741e67a04ec2a59` matched the acquisition record. The examination used Autopsy 4.21.0.
-- **Drug distribution.** Thunderbird emails between the Suspect and Stuart Tchaikomsiva, 14 to 16 February 2023, set out prices (£75 a unit, £40 a delivery), bank details, code phrases and three drop times at the University of Warwick.
+- **Drug distribution.** Thunderbird emails between the Suspect and ST, 14 to 16 February 2023, set out prices (£75 a unit, £40 a delivery), bank details, code phrases and three drop times at the University A.
 - **Planning.** A Strava screenshot shows a 3.75 mile ride around the campus on 10 February 2023, four days before first contact. Annotated campus maps were attached to emails.
-- **Searches.** On 17 February 2023 between 14:00 and 14:02, Chrome history shows dark web guides and "Supplier red jelly beans Birmingham".
-- **Other activity.** Emails from Denise Djanko describe a "BM" group that swapped hard disks and shared files by WeTransfer and Dropbox. She asked Reuben Beethomahler about hiding files. File hiding and TrueCrypt guides were in Downloads.
-- **Further suspects.** Stuart Tchaikomsiva (highest priority), Kevin (surname unknown), Reuben Beethomahler, Brahm Ludwig and Denise Djanko.
+- **Searches.** On 17 February 2023 between 14:00 and 14:02, Chrome history shows dark web guides and "Supplier red jelly beans City B".
+- **Other activity.** Emails from DD describe a "BM" group that swapped hard disks and shared files by WeTransfer and Dropbox. She asked RB about hiding files. File hiding and TrueCrypt guides were in Downloads.
+- **Further suspects.** ST (highest priority), K (surname unknown), RB, BL and DD.
 - **Opinion.** The expert found enough evidence connecting the Suspect to distribution, and enough to warrant further investigation of other activity. The explorer reproduces the opinion as written.
 
 ## How to use the explorer
@@ -80,7 +80,7 @@ Not included because I could not verify a source: changes in practice for encryp
   - The recorded acquisition date (11 March 2023) is earlier than the warrant (22 March 2023). The report does not explain it.
   - The chronology puts the Dropbox install at 11:44 on 16 February; Figure 2 shows 13:03:40.
   - The nature of the BM group's files was not determined.
-  - Kevin's surname, the third drop location and the bounced email's sender are not stated.
+  - K's surname, the third drop location and the bounced email's sender are not stated.
   - No SHA-256 was recorded, and no write blocker or continuity record is described.
 
 ## Run it locally
